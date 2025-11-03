@@ -1,0 +1,371 @@
+:root {
+  --light-bg: #f0f4f8;
+  --dark-bg: #0f172a;
+  --accent: #0078d7;
+}
+
+* {
+  transition: background 0.4s ease, color 0.4s ease, transform 0.3s ease;
+}
+
+/* Splash Screen */
+#splash {
+  position: fixed;
+  inset: 0;
+  background: var(--dark-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  color: white;
+  font-family: "Poppins", Arial, sans-serif;
+  animation: fadeSplashOut 2s ease 2s forwards;
+}
+.splash-content { text-align: center; }
+.logo-glow {
+  font-size: 60px;
+  animation: glowPulse 2s infinite alternate;
+  text-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent);
+  margin-bottom: 10px;
+}
+@keyframes glowPulse {
+  from { text-shadow: 0 0 5px var(--accent), 0 0 10px var(--accent); transform: scale(1); }
+  to { text-shadow: 0 0 25px var(--accent), 0 0 50px var(--accent); transform: scale(1.1); }
+}
+@keyframes fadeSplashOut {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* Page Setup */
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  background: var(--light-bg);
+  color: #222;
+  margin: 0;
+  text-align: center;
+}
+.page-wrapper {
+  opacity: 0;
+  animation: fadePageIn 1.2s ease forwards;
+  animation-delay: 2s;
+}
+.hidden { display: none; }
+@keyframes fadePageIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Header */
+header {
+  background: var(--accent);
+  color: white;
+  padding: 20px;
+  position: relative;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+.top-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.top-controls {
+  position: absolute;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+}
+
+/* Theme Buttons */
+.icon-btn {
+  background: rgba(255, 255, 255, 0.25);
+  border: none;
+  color: white;
+  font-size: 18px;
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(1.15);
+}
+.icon-btn.spin {
+  animation: spin 0.7s ease;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg) scale(1); filter: drop-shadow(0 0 5px var(--accent)); }
+  50% { transform: rotate(180deg) scale(1.2); filter: drop-shadow(0 0 12px var(--accent)); }
+  100% { transform: rotate(360deg) scale(1); filter: none; }
+}
+
+/* Search Bar */
+#searchBar {
+  padding: 10px;
+  width: 60%;
+  border-radius: 8px;
+  border: none;
+  margin: 15px 0;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
+  outline: none;
+}
+
+/* Categories */
+.categories {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.category-btn {
+  background: white;
+  color: var(--accent);
+  border: none;
+  border-radius: 20px;
+  padding: 8px 15px;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0;
+  animation: fadeIn 0.6s forwards;
+}
+.category-btn:hover,
+.category-btn.active {
+  background: var(--accent);
+  color: white;
+}
+
+/* Cards */
+main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 25px;
+}
+.card {
+  background: white;
+  color: #222;
+  width: 250px;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeIn 0.8s forwards;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  filter: drop-shadow(0 0 8px var(--accent));
+}
+.card a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Footer */
+footer {
+  background: var(--accent);
+  color: white;
+  padding: 10px;
+}
+
+/* Dark Mode */
+body.dark {
+  background: var(--dark-bg);
+  color: #e2e8f0;
+}
+body.dark header,
+body.dark footer {
+  background: var(--accent);
+}
+body.dark .card {
+  background: #1e293b;
+  color: #e2e8f0;
+}
+body.dark .category-btn {
+  background: #1e293b;
+  color: var(--accent);
+}
+body.dark .category-btn.active {
+  background: var(--accent);
+  color: white;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Theme Panel */
+#themePanel {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+#themePanel.hidden { display: none; }
+.panel {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+  padding: 25px;
+  width: 320px;
+  color: #111;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  animation: scaleIn 0.4s ease forwards;
+}
+@keyframes scaleIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+body.dark .panel {
+  background: rgba(30, 41, 59, 0.9);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.panel h3 { margin-top: 0; color: var(--accent); }
+.panel label {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+  align-items: center;
+}
+.actions {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+.actions button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+}
+.actions button:hover { opacity: 0.8; }
+/* ✨ Glowing Pulse Effect for Cards in Dark Mode */
+body.dark .card {
+  position: relative;
+  overflow: hidden;
+}
+
+body.dark .card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: radial-gradient(circle at center, var(--accent), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: scale(1.2);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.dark .card:hover::before {
+  opacity: 0.6;
+  transform: scale(1);
+  animation: pulseGlow 2s infinite alternate ease-in-out;
+}
+
+body.dark .card:hover {
+  z-index: 1;
+  transform: translateY(-6px) scale(1.04);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes pulseGlow {
+  from {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0.8;
+    transform: scale(1.15);
+  }
+}
+/* 🌟 3D Tilt Hover Effect for Cards */
+.card {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.card:hover {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* The glow layer for 3D lighting */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.15), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 12px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card:hover::after {
+  opacity: 1;
+}
+
+/* Animate tilt smoothly */
+@keyframes resetTilt {
+  to {
+    transform: rotateX(0deg) rotateY(0deg);
+  }
+}
+/* ❤️ Animated Heartbeat Glow in Footer */
+footer p {
+  display: inline-block;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  animation: textFade 3s ease-in-out infinite;
+}
+
+footer p span.heart {
+  display: inline-block;
+  color: #ff4b5c;
+  animation: heartbeat 1.5s ease-in-out infinite;
+  text-shadow: 0 0 10px #ff4b5c, 0 0 20px #ff4b5c;
+}
+
+/* Heartbeat glow */
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+    text-shadow: 0 0 10px #ff4b5c, 0 0 20px #ff4b5c;
+  }
+  25% {
+    transform: scale(1.2);
+    text-shadow: 0 0 15px #ff6b6b, 0 0 30px #ff6b6b;
+  }
+  50% {
+    transform: scale(0.9);
+    text-shadow: 0 0 8px #ff4b5c, 0 0 18px #ff4b5c;
+  }
+  75% {
+    transform: scale(1.3);
+    text-shadow: 0 0 20px #ff6b6b, 0 0 40px #ff6b6b;
+  }
+}
+
+/* Soft fade for footer text */
+@keyframes textFade {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.9; }
+}

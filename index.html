@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduAccess Offline</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div id="splash">
+    <div class="splash-content">
+      <div class="logo-glow">🎓</div>
+      <h2>Loading EduAccess…</h2>
+    </div>
+  </div>
+
+  <div class="page-wrapper hidden">
+    <header>
+      <canvas id="particleCanvas"></canvas>
+      <div class="top-bar">
+        <h1>🎓 EduAccess</h1>
+        <div class="top-controls">
+          <button id="themeToggle" class="icon-btn" title="Toggle Dark Mode">🌙</button>
+          <button id="customizeBtn" class="icon-btn" title="Customize Theme">🎨</button>
+        </div>
+      </div>
+      <p>Learn Without Limits – Free Learning Without Internet</p>
+      <input type="text" id="searchBar" placeholder="Search topics..." />
+      <div id="categoryButtons" class="categories"></div>
+    </header>
+
+    <main id="resourcesContainer"></main>
+<footer>
+  <p>Made with <span class="heart">❤</span> by Team EduAccess</p>
+</footer>
+
+
+    <!-- Theme Customizer -->
+    <div id="themePanel" class="hidden">
+      <div class="panel">
+        <h3>🎨 Customize Theme</h3>
+        <label>Light Background <input type="color" id="lightBg" value="#f0f4f8" /></label>
+        <label>Dark Background <input type="color" id="darkBg" value="#0f172a" /></label>
+        <label>Accent <input type="color" id="accent" value="#0078d7" /></label>
+        <div class="actions">
+          <button id="saveTheme">Save</button>
+          <button id="closePanel">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

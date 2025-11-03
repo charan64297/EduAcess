@@ -1,0 +1,5 @@
+[
+  { "title": "Learn Python", "category": "Technology", "file": "assets/python.pdf" },
+  { "title": "Basic Physics", "category": "Science", "file": "assets/Modern_Physics_for_Scientists_and_Engineers.pdf" },
+  { "title": "AI for Everyone", "category": "Technology", "file": "assets/Introduction_of_AI.pdf" }
+]
